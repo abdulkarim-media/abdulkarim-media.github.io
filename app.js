@@ -3,36 +3,120 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const poster = w => w.image || `media/poster/${w.id}.jpg`;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const count = n => n === 1 ? "عمل واحد" : n === 2 ? "عملين" : n <= 10 ? `${n} أعمال` : `${n} عمل`;
 
-/* النصوص */
-$("name").textContent = SITE.name || "اسمك هنا";
-if (SITE.name) document.title = `أعمال ${SITE.name}`;
+/* الأرقام السعودية تتحول للصيغة الدولية تلقائيًا */
+const intl = v => v.replace(/\D/g, "").replace(/^00/, "").replace(/^0?5(?=\d{8}$)/, "9665");
+const wa = SITE.whatsapp || SITE.phone;
+const chat = t => `https://wa.me/${intl(wa)}?text=${encodeURIComponent(t)}`;
+const HELLO = `مرحبًا ${SITE.name}، شفت أعمالك وأبغى أستفسر`;
+
+/* الواجهة */
+$("name").textContent = $("brand").textContent = $("foot").textContent = SITE.name;
 $("role").textContent = SITE.title;
 $("lead").textContent = SITE.intro;
+$("hwa").href = $("float").href = chat(HELLO);
+$("stats").innerHTML = [[WORKS.length, "عمل في المعرض"], [PARTNERS.length, "شركاء نجاح"], [Object.keys(TYPES).length, "أنواع محتوى"]]
+  .map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join("");
 
-/* الأعمال والتصفية */
-$("filters").innerHTML = [["all", "الكل"], ...Object.entries(TYPES)]
-  .map(([k, t]) => `<button data-t="${k}" aria-pressed="${k === "all"}">${esc(t)}</button>`).join("");
-$("grid").innerHTML = WORKS.map((w, i) =>
-  `<button class="card${w.round ? " round" : ""}" data-i="${i}" data-t="${w.type}" aria-label="${esc(w.client)}، ${esc(TYPES[w.type])}"><span class="pic"><img loading="lazy" src="${esc(poster(w))}" alt=""></span><b>${esc(w.client)}</b></button>`).join("");
-const cards = [...$("grid").children];
+/* الشريط العلوي */
+const nav = $("nav"), burger = $("burger");
+const menu = on => { $("bar").classList.toggle("open", on); burger.setAttribute("aria-expanded", on); };
+burger.onclick = () => menu(!$("bar").classList.contains("open"));
+nav.onclick = e => { if (e.target.closest("a")) menu(false); };
+addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+const links = [...nav.querySelectorAll("a")], secs = links.map(a => document.querySelector(a.hash));
+let tick = 0;
+function spy() {
+  tick = 0; $("bar").classList.toggle("on", scrollY > 12);
+  $("float").classList.toggle("off", scrollY < innerHeight * .7 || $("contact").getBoundingClientRect().top < innerHeight * .7);
+  let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) k = i; });
+  links.forEach((a, i) => i === k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}
+addEventListener("scroll", () => { tick ||= requestAnimationFrame(spy); }, { passive: true });
+spy();
+
+/* بطاقة العمل: اسم الجهة فقط */
+const card = (w, name = true) =>
+  `<button class="card${w.round ? " round" : ""}${w.image ? "" : " vid"}" data-id="${esc(w.id)}" data-t="${w.type}" aria-label="${esc(w.client)}، ${esc(TYPES[w.type])}"><img loading="lazy" src="${esc(poster(w))}" alt="">${w.image ? "" : `<i class="play">${icon("play")}</i>`}${name ? `<b>${esc(w.client)}</b>` : ""}</button>`;
+/* معاينة الفيديو عند مرور الماوس */
+if (!calm && matchMedia("(hover:hover)").matches) for (const root of [$("pj"), $("wall")]) {
+  root.addEventListener("mouseover", e => {
+    const c = e.target.closest(".vid"); if (!c || c.querySelector("video")) return;
+    const v = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, src: `media/preview/${c.dataset.id}.mp4` });
+    c.firstChild.after(v); v.play().catch(() => {});
+    c.addEventListener("mouseleave", () => v.remove(), { once: true });
+  });
+}
+
+/* اختر جهة */
+const CLIENTS = PARTNERS.map(p => ({ ...p, works: WORKS.filter(w => w.client === p.name) }))
+  .filter(p => p.works.length).sort((a, b) => b.works.length - a.works.length);
+$("tabs").innerHTML = CLIENTS.map((p, i) =>
+  `<button role="tab" id="tab${i}" aria-controls="pj"><i><img src="media/partners/${esc(p.logo)}" alt=""></i><span>${esc(p.name)}</span></button>`).join("");
+const tabs = [...$("tabs").children];
+let client = 0;
+function pick(i, focus) {
+  client = i; const p = CLIENTS[i], kinds = [...new Set(p.works.map(w => w.type))], few = p.works.length < 5;
+  tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
+  $("pj").setAttribute("aria-labelledby", `tab${i}`);
+  $("pj").innerHTML = `<div class="about"><h3>${esc(p.name)}</h3><ul class="tags">${kinds.map(k => `<li>${esc(TYPES[k])}</li>`).join("")}</ul>
+    <p class="num"><strong>${p.works.length}</strong><span>${p.works.length < 11 ? "أعمال معروضة" : "عمل معروض"}</span></p>
+    <button class="btn line" data-all>شوفها كلها ${icon("go")}</button></div>
+    <div class="mos${few ? " few" : ""}" style="--n:${Math.min(p.works.length, 4)}">${(few ? p.works : p.works.slice(0, 5)).map(w => card(w, false)).join("")}</div>`;
+  if (focus) { tabs[i].focus({ preventScroll: true });
+    const s = $("tabs"), a = tabs[i].getBoundingClientRect(), b = s.getBoundingClientRect();
+    s.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: calm ? "auto" : "smooth" }); }
+}
+$("tabs").onclick = e => { const i = tabs.indexOf(e.target.closest("button")); if (i >= 0) pick(i, true); };
+$("tabs").onkeydown = e => {
+  const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return;
+  e.preventDefault(); pick((client + d + tabs.length) % tabs.length, true);
+};
+$("pj").onclick = e => {
+  const c = e.target.closest(".card"), list = CLIENTS[client].works;
+  if (c) open(list.find(w => w.id === c.dataset.id), list);
+  else if (e.target.closest("[data-all]")) open(list[0], list);
+};
+pick(0);
+
+/* المعرض: رف لكل نوع، والضغط على النوع يفتحه كامل */
+const KINDS = Object.entries(TYPES).map(([k, t]) => ({ k, t, works: WORKS.filter(w => w.type === k) })).filter(s => s.works.length);
+$("filters").innerHTML = [["all", "الكل", WORKS.length], ...KINDS.map(s => [s.k, s.t, s.works.length])]
+  .map(([k, t, n]) => `<button data-t="${k}">${esc(t)} <small>${n}</small></button>`).join("");
+$("wall").innerHTML = KINDS.map(s => `<section class="shelf" data-k="${s.k}" aria-label="${esc(s.t)}"><header><h3>${esc(s.t)}</h3>
+  <button class="go" data-t="${s.k}"><span></span>${icon("go")}</button>
+  <div class="arrows"><button data-d="-1" aria-label="السابق">${icon("go")}</button><button data-d="1" aria-label="التالي">${icon("go")}</button></div></header>
+  <div class="rail">${s.works.map(w => card(w)).join("")}</div></section>`).join("");
+const shelves = [...$("wall").children];
+function arrows(s) {
+  const r = s.querySelector(".rail"), m = r.scrollWidth - r.clientWidth, x = Math.abs(r.scrollLeft), box = s.querySelector(".arrows");
+  box.hidden = s.classList.contains("open") || m < 8;
+  box.children[0].disabled = x < 8; box.children[1].disabled = x > m - 8;
+}
+let kind = "all";
 function filter(t) {
+  kind = t;
   for (const b of $("filters").children) b.setAttribute("aria-pressed", b.dataset.t === t);
-  for (const c of cards) c.hidden = t !== "all" && c.dataset.t !== t;
-  $("empty").hidden = cards.some(c => !c.hidden);
+  for (const s of shelves) {
+    const on = s.dataset.k === t;
+    s.hidden = t !== "all" && !on; s.classList.toggle("open", on);
+    s.querySelector(".go").dataset.t = on ? "all" : s.dataset.k;
+    s.querySelector(".go span").textContent = on ? "ارجع لكل الأنواع" : `عرض الكل (${s.querySelectorAll(".card").length})`;
+    arrows(s);
+  }
 }
-$("filters").onclick = e => { if (e.target.dataset.t) filter(e.target.dataset.t); };
+$("filters").onclick = e => { const b = e.target.closest("button"); if (b) filter(b.dataset.t); };
+$("wall").onclick = e => {
+  const c = e.target.closest(".card"), g = e.target.closest(".go"), d = e.target.closest("[data-d]");
+  if (c) { const list = KINDS.find(s => s.k === c.dataset.t).works; open(list.find(w => w.id === c.dataset.id), list); }
+  else if (g) { filter(g.dataset.t); $("gallery").scrollIntoView(); }
+  else if (d) { const r = d.closest(".shelf").querySelector(".rail"); r.scrollBy({ left: -d.dataset.d * r.clientWidth * .9, behavior: calm ? "auto" : "smooth" }); }
+};
+for (const s of shelves) s.querySelector(".rail").addEventListener("scroll", () => arrows(s), { passive: true });
+addEventListener("resize", () => shelves.forEach(arrows));
 filter("all");
-for (const c of cards) {
-  const w = WORKS[c.dataset.i];
-  c.onclick = () => open(+c.dataset.i);
-  if (w.image || calm || !matchMedia("(hover:hover)").matches) continue;
-  c.onmouseenter = () => {
-    const v = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, src: `media/preview/${w.id}.mp4` });
-    c.firstChild.append(v); v.play().catch(() => {});
-  };
-  c.onmouseleave = () => c.querySelector("video")?.remove();
-}
 
 /* شركاء النجاح */
 $("logos").innerHTML = PARTNERS.map(p =>
@@ -93,26 +177,35 @@ if (!calm) {
   for (const f of flags) seen.observe(f.img.parentNode);
 }
 
-$("svc").innerHTML = SERVICES.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+/* الخدمات، وكل خدمة لها زر يفتح أمثلتها */
+$("svc").innerHTML = SERVICES.map(([a, b, k]) => `<article class="glass"><h3>${esc(a)}</h3><p>${esc(b)}</p>${k ? `<a class="go" href="#gallery" data-t="${k}">شوف ${count(WORKS.filter(w => w.type === k).length)} ${icon("go")}</a>` : ""}</article>`).join("");
+$("svc").onclick = e => { const a = e.target.closest("[data-t]"); if (a) filter(a.dataset.t); };
 
-/* التواصل: الأرقام السعودية تتحول للصيغة الدولية تلقائيًا */
-const intl = v => v.replace(/\D/g, "").replace(/^00/, "").replace(/^0?5(?=\d{8}$)/, "9665");
-const wa = SITE.whatsapp || SITE.phone;
+/* التواصل */
 if (SITE.phone) { $("phone").textContent = SITE.phone; $("phone").href = `tel:+${intl(SITE.phone)}`; }
-const L = [
-  ["راسلني على واتساب", wa, v => `https://wa.me/${intl(v)}`],
+$("links").innerHTML = [
   ["الإيميل", SITE.email, v => `mailto:${v}`],
   ["إنستقرام", SITE.instagram, v => `https://instagram.com/${v}`],
   ["تيك توك", SITE.tiktok, v => `https://tiktok.com/@${v}`],
   ["سناب شات", SITE.snapchat, v => `https://snapchat.com/add/${v}`],
   ["إكس", SITE.x, v => `https://x.com/${v}`],
-].filter(l => l[1]);
-$("links").innerHTML = L.map(([t, v, f], i) =>
-  `<a class="btn${i ? " line" : ""}" href="${esc(f(v))}" target="_blank" rel="noopener">${t}</a>`).join("");
-if (!wa) {
-  $("phone").textContent = "05X XXX XXXX"; $("phone").style.display = "inline-block";
-  $("links").insertAdjacentHTML("afterbegin", `<span class="btn">راسلني على واتساب</span>`);
+].filter(l => l[1]).map(([t, v, f]) => `<a class="btn line" href="${esc(f(v))}" target="_blank" rel="noopener">${t}</a>`).join("");
+/* الاختيارات تتحول لرسالة واتساب، والزائر هو اللي يرسلها */
+$("form").innerHTML = ASK.map(([q, , opts], i) => `<fieldset><legend>${esc(q)}</legend><div class="chips">${opts.map(o => `<button type="button" data-q="${i}" aria-pressed="false">${esc(o)}</button>`).join("")}</div></fieldset>`).join("")
+  + `<p class="msg" id="msg" aria-live="polite"></p><a class="btn" id="send" target="_blank" rel="noopener">${icon("wa")}أرسلها على واتساب</a>`;
+function compose() {
+  const lines = ASK.map(([, label], i) => [label, [...$("form").querySelectorAll(`[data-q="${i}"][aria-pressed=true]`)].map(b => b.textContent)])
+    .filter(l => l[1].length).map(([l, v]) => `${l}: ${v.join("، ")}`);
+  const text = lines.length ? `مرحبًا ${SITE.name}، شفت أعمالك.\n${lines.join("\n")}` : HELLO;
+  $("msg").textContent = text; $("send").href = chat(text);
 }
+$("form").onclick = e => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true";
+  if (b.dataset.q !== "0") for (const o of $("form").querySelectorAll(`[data-q="${b.dataset.q}"]`)) o.setAttribute("aria-pressed", false);
+  b.setAttribute("aria-pressed", on); compose();
+};
+compose();
 
 /* تصعيب حفظ الأعمال: بدون قائمة كليك يمين ولا سحب للصور والفيديو (لا يمنع تصوير الشاشة) */
 for (const ev of ["contextmenu", "dragstart"])
@@ -120,22 +213,20 @@ for (const ev of ["contextmenu", "dragstart"])
 
 /* نافذة العرض، ولكل عمل رابط خاص */
 const box = $("box"), full = $("full"), still = $("still");
-let at = 0;
-function open(i) {
-  at = i; const w = WORKS[i];
+let now, queue = WORKS;
+function open(w, list = WORKS) {
+  now = w; queue = list;
   full.pause(); full.hidden = !!w.image; still.hidden = !w.image;
   if (w.image) { full.removeAttribute("src"); still.src = w.image; still.alt = `صورة، ${w.client}`; }
   else { full.poster = poster(w); full.src = `media/full/${w.id}.mp4`; }
   $("bt").textContent = w.client;
   $("copy").textContent = "انسخ الرابط";
+  $("next").hidden = list.length < 2;
   history.replaceState(null, "", `#work-${w.id}`);
   if (!box.open) box.showModal();
   if (!w.image) full.play().catch(() => {});
 }
-$("next").onclick = () => {
-  let i = at; do i = (i + 1) % WORKS.length; while (cards[i].hidden && i !== at);
-  open(i);
-};
+$("next").onclick = () => open(queue[(queue.indexOf(now) + 1) % queue.length], queue);
 $("close").onclick = () => box.close();
 box.onclick = e => { if (e.target === box) box.close(); };
 box.addEventListener("close", () => {
@@ -147,6 +238,6 @@ $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(location.href); $("copy").textContent = "تم النسخ"; }
   catch { $("copy").textContent = "انسخه من شريط العنوان"; }
 };
-const linked = WORKS.findIndex(w => location.hash === `#work-${w.id}`);
-if (linked >= 0) open(linked);
+const linked = WORKS.find(w => location.hash === `#work-${w.id}`);
+if (linked) open(linked);
 }

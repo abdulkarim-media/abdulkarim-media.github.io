@@ -16,53 +16,78 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111214">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4b2b'/%3E%3Cpath d='M11 8v16l13-8z' fill='%23141414'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="media/icon.svg?v=e7078dc9">
+<link rel="apple-touch-icon" href="media/touch.png?v=467a0d1e">
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ad855e68">
+<link rel="stylesheet" href="style.css?v=ed0320a9">
 </head>
 <body>
 <a class="skip" href="#works">تخطَّ إلى الأعمال</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M10 52V24Q10 10 24 10H52M148 10H176Q190 10 190 24V52M190 148V176Q190 190 176 190H148M52 190H24Q10 190 10 176V148"/></g><g transform="translate(29 34) scale(.65)"><g fill="none" stroke="currentColor" stroke-width="27"><path d="M134 41A32 32 0 1 0 108 92"/><path d="M146 92H112A46 46 0 1 0 146 169"/></g></g><circle cx="156" cy="46" r="12" fill="#ff5a3c"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.200-.4.700-1.300v-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1 2.700s1.900 2.900 4.600 4c1.700.7 2.300.8 3.200.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.300-.200-.500-.300Z"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
 
-<header class="hero" id="top">
-  <nav aria-label="أقسام الموقع">
-    <a href="#top">نبذة عني</a><a href="#works">أعمالي</a><a href="#partners">شركاء النجاح</a><a href="#services">خدماتي</a><a href="#contact">تواصل</a>
+<header class="bar" id="bar">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-logo"/></svg><span id="brand"></span></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><svg><use href="#i-menu"/></svg></button>
+  <nav id="nav" aria-label="أقسام الموقع">
+    <a href="#top">نبذة عني</a><a href="#works">أعمالي</a><a href="#partners">شركاء النجاح</a><a href="#services">خدماتي</a><a class="btn" href="#contact">تواصل معي</a>
   </nav>
-  <div class="intro">
-    <img class="me" src="media/me.jpg?v=03129da2" width="780" height="975" alt="عبد الكريم">
-    <div>
-    <p class="kicker">نبذة عني</p>
-    <h1 id="name"></h1>
-    <p class="role" id="role"></p>
-    <p class="lead" id="lead"></p>
-    <div class="cta"><a class="btn" href="#works">شاهد الأعمال</a><a class="btn line" href="#contact">تواصل معي</a></div>
-    </div>
-  </div>
 </header>
 
 <main>
-  <section id="works" class="band">
-    <div class="top"><h2>أعمالي</h2><div class="filters" id="filters" role="group" aria-label="تصفية الأعمال"></div></div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>الأعمال تنضاف هنا قريبًا</p>
+  <section class="hero" id="top">
+    <div class="intro">
+      <p class="kicker">نبذة عني</p>
+      <h1><span id="name"></span><span class="role" id="role"></span></h1>
+      <p class="lead" id="lead"></p>
+      <div class="cta"><a class="btn" id="hwa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>راسلني على واتساب</a><a class="btn line" href="#works">شوف أعمالي</a></div>
+    </div>
+    <div class="por"><img src="media/me.webp?v=c359cd76" width="860" height="1159" alt="عبد الكريم" fetchpriority="high"></div>
+    <dl class="stats" id="stats"></dl>
   </section>
 
-  <section id="partners" class="band raise">
+  <section id="works" class="sec">
+    <h2>أعمالي</h2>
+    <p class="sub">اختر جهة، وشف وش سويت لها.</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="الجهات"></div>
+    <div class="pj" id="pj" role="tabpanel" tabindex="-1"></div>
+
+    <h3 class="big" id="gallery">أو تصفّح حسب النوع</h3>
+    <div class="chips" id="filters" role="group" aria-label="تصفية الأعمال"></div>
+    <div id="wall"></div>
+  </section>
+
+  <section id="partners" class="sec">
     <h2>شركاء النجاح</h2>
     <ul class="logos" id="logos"></ul>
   </section>
 
-  <section id="services" class="band">
+  <section id="services" class="sec">
     <h2>وش أقدر أسوي لك</h2>
-    <dl id="svc"></dl>
+    <div class="svc" id="svc"></div>
+  </section>
+
+  <section id="contact" class="sec">
+    <h2>عندك فكرة؟ خلنا نشتغل عليها</h2>
+    <p class="sub">اختر اللي يناسبك، والرسالة تنكتب لحالها في واتساب.</p>
+    <div class="ask">
+      <div class="glass form" id="form"></div>
+      <div class="side">
+        <p>أو كلّمني مباشرة</p>
+        <a class="phone" id="phone" dir="ltr"></a>
+        <div class="links" id="links"></div>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer id="contact" class="band">
-  <h2>عندك فكرة؟ خلنا نشتغل عليها</h2>
-  <a class="phone" id="phone" dir="ltr"></a>
-  <div class="links" id="links"></div>
-  <a class="up" href="#top">رجوع للأعلى</a>
-</footer>
+<footer><span class="brand"><svg aria-hidden="true"><use href="#i-logo"/></svg><span id="foot"></span></span><a href="#top">رجوع للأعلى</a></footer>
+<a class="float" id="float" target="_blank" rel="noopener" aria-label="راسلني على واتساب"><svg><use href="#i-wa"/></svg><span>واتساب</span></a>
 
 <dialog id="box" aria-labelledby="bt">
   <video id="full" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video><img id="still" alt="" hidden>
@@ -73,7 +98,7 @@
   </div>
 </dialog>
 
-<script src="content.js?v=2b9e72d5"></script>
-<script src="app.js?v=29583cec"></script>
+<script src="content.js?v=f5416ee4"></script>
+<script src="app.js?v=df22474b"></script>
 </body>
 </html>
