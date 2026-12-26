@@ -114,6 +114,10 @@ if (!wa) {
   $("links").insertAdjacentHTML("afterbegin", `<span class="btn">راسلني على واتساب</span>`);
 }
 
+/* تصعيب حفظ الأعمال: بدون قائمة كليك يمين ولا سحب للصور والفيديو (لا يمنع تصوير الشاشة) */
+for (const ev of ["contextmenu", "dragstart"])
+  document.addEventListener(ev, e => { if (e.target.closest(".card, .mark, dialog")) e.preventDefault(); });
+
 /* نافذة العرض، ولكل عمل رابط خاص */
 const box = $("box"), full = $("full"), still = $("still");
 let at = 0;

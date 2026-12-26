@@ -39,6 +39,7 @@ h1{font-size:clamp(56px,13vw,210px);font-weight:900;line-height:1.45}
 .pic{display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;background:#26292e}
 .pic img,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s}
 .card:hover img,.card:hover video{scale:1.03}
+img,video,canvas,.card{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .card.round .pic img{object-fit:contain;padding:14px;box-sizing:border-box}
 .card b{display:block;font:700 18px/1.4 Alexandria,Tahoma,sans-serif;margin-top:14px}
 
