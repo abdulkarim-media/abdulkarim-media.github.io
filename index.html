@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أعمال عبد الكريم</title>
+<meta name="description" content="معرض أعمال مونتاج وموشن جرافيك: إعلانات وأنيميشن وتحديات وتغطيات.">
+<meta name="robots" content="noindex, nofollow, noimageindex, noarchive">
+<link rel="canonical" href="https://abdulkarim-media.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://abdulkarim-media.github.io/">
+<meta property="og:title" content="أعمال عبد الكريم">
+<meta property="og:description" content="مونتاج وموشن جرافيك للإعلانات والريلز">
+<meta property="og:image" content="https://abdulkarim-media.github.io/media/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4b2b'/%3E%3Cpath d='M11 8v16l13-8z' fill='%23141414'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#works">تخطَّ إلى الأعمال</a>
+
+<header class="hero" id="top">
+  <nav aria-label="أقسام الموقع">
+    <a href="#top">نبذة عني</a><a href="#works">أعمالي</a><a href="#partners">شركاء النجاح</a><a href="#services">خدماتي</a><a href="#contact">تواصل</a>
+  </nav>
+  <div class="intro">
+    <p class="kicker">نبذة عني</p>
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p class="lead" id="lead"></p>
+    <div class="cta"><a class="btn" href="#works">شاهد الأعمال</a><a class="btn line" href="#contact">تواصل معي</a></div>
+  </div>
+</header>
+
+<main>
+  <section id="works" class="band">
+    <div class="top"><h2>أعمالي</h2><div class="filters" id="filters" role="group" aria-label="تصفية الأعمال"></div></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>الأعمال تنضاف هنا قريبًا</p>
+  </section>
+
+  <section id="partners" class="band raise">
+    <h2>شركاء النجاح</h2>
+    <ul class="logos" id="logos"></ul>
+  </section>
+
+  <section id="services" class="band">
+    <h2>وش أقدر أسوي لك</h2>
+    <dl id="svc"></dl>
+  </section>
+</main>
+
+<footer id="contact" class="band">
+  <h2>عندك فكرة؟ خلنا نشتغل عليها</h2>
+  <a class="phone" id="phone" dir="ltr"></a>
+  <div class="links" id="links"></div>
+  <a class="up" href="#top">رجوع للأعلى</a>
+</footer>
+
+<dialog id="box" aria-labelledby="bt">
+  <video id="full" controls playsinline></video><img id="still" alt="" hidden>
+  <div class="info">
+    <button class="x" id="close" aria-label="إغلاق">✕</button>
+    <h3 id="bt"></h3>
+    <div class="cta"><button class="btn" id="next">العمل التالي</button><button class="btn line" id="copy">انسخ الرابط</button></div>
+  </div>
+</dialog>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

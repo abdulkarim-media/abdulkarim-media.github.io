@@ -1,0 +1,181 @@
+/* =====================================================
+   كل محتوى الموقع هنا. عدّل النص بين علامات التنصيص فقط.
+   ===================================================== */
+const SITE = {
+  name: "عبد الكريم",
+  title: "مونتاج وموشن جرافيك للإعلانات والريلز",
+  // نبذة عني
+  intro: "أحوّل الفكرة أو اللقطات الخام إلى مقطع جاهز للنشر. اشتغلت مع أكاديميات رياضية وشركات ومدارس وكوفيهات، وعندي خبرة في التصوير الفوتوغرافي.",
+
+  // اترك الخانة فاضية وما يظهر زرها
+  phone: "0538053907",           // رقم الجوال، مثال: "05XXXXXXXX". يظهر مكتوب ويتصل بالضغط
+  whatsapp: "",        // اتركه فاضي لو نفس رقم الجوال. الزر يفتح محادثة واتساب مباشرة
+  email: "",
+  instagram: "",       // اسم الحساب بدون @
+  tiktok: "",
+  snapchat: "",
+  x: "",
+};
+
+/* شركاء النجاح. logo: اسم الملف داخل media/partners، ولو فاضي يظهر الاسم مكتوب */
+const PARTNERS = [
+  { name: "أكاديمية خطوات كرة القدم", logo: "steps.png" },
+  { name: "أكاديمية الأولى الرياضية", logo: "aloula.png" },
+  { name: "أكاديمية الوصل الرياضية", logo: "wasl.png" },
+  { name: "أكاديمية الماهر الرياضية", logo: "maher.png" },
+  { name: "نادي الفيحاء", logo: "fayha.png" },
+  { name: "شركة سبيشل آي", logo: "specialeye.png" },
+  { name: "مؤسسة الحقيبة الشتوية", logo: "bag.png" },
+  { name: "مدارس الشرق الأوسط", logo: "meis.png", note: "متعاون" },
+  { name: "RULE Coffee", logo: "rule.png" },
+  { name: "مطعم كاري هاوس", logo: "curryhouse.png" },
+];
+
+/* أقسام خانة "أعمالي" */
+const TYPES = { ad: "إعلانات", motion: "موشن وأنيميشن", challenge: "تحديات", event: "تغطيات", photo: "تصوير", post: "بوستات" };
+
+const WORKS = [
+ {
+  "id": "athr",
+  "client": "أثر للمقاولات",
+  "type": "ad"
+ },
+ {
+  "id": "bag1",
+  "client": "مؤسسة الحقيبة الشتوية",
+  "type": "motion"
+ },
+ {
+  "id": "camp",
+  "client": "نادي الفيحاء",
+  "type": "event"
+ },
+ {
+  "id": "p1",
+  "client": "RULE Coffee",
+  "type": "post",
+  "image": "media/posts/p1.jpg"
+ },
+ {
+  "id": "ad",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "ad"
+ },
+ {
+  "id": "p3",
+  "client": "مطعم كاري هاوس",
+  "type": "post",
+  "image": "media/posts/p3.jpg"
+ },
+ {
+  "id": "ph1",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "photo",
+  "image": "media/photos/ph1.jpg"
+ },
+ {
+  "id": "bag7",
+  "client": "مؤسسة الحقيبة الشتوية",
+  "type": "motion"
+ },
+ {
+  "id": "fayhaad",
+  "client": "نادي الفيحاء",
+  "type": "ad"
+ },
+ {
+  "id": "squares",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "challenge"
+ },
+ {
+  "id": "p2",
+  "client": "RULE Coffee",
+  "type": "post",
+  "image": "media/posts/p2.jpg"
+ },
+ {
+  "id": "doha",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "event"
+ },
+ {
+  "id": "ph2",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "photo",
+  "image": "media/photos/ph2.jpg"
+ },
+ {
+  "id": "bag6",
+  "client": "مؤسسة الحقيبة الشتوية",
+  "type": "motion"
+ },
+ {
+  "id": "p4",
+  "client": "مطعم كاري هاوس",
+  "type": "post",
+  "image": "media/posts/p4.webp",
+  "round": true
+ },
+ {
+  "id": "ad2",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "ad"
+ },
+ {
+  "id": "festmod",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "event"
+ },
+ {
+  "id": "ph11",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "photo",
+  "image": "media/photos/ph11.jpg"
+ },
+ {
+  "id": "p5",
+  "client": "مطعم كاري هاوس",
+  "type": "post",
+  "image": "media/posts/p5.webp",
+  "round": true
+ },
+ {
+  "id": "recapA",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "event"
+ },
+ {
+  "id": "p6",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "post",
+  "image": "media/posts/p6.jpg"
+ },
+ {
+  "id": "ph3",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "photo",
+  "image": "media/photos/ph3.jpg"
+ },
+ {
+  "id": "ph4",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "photo",
+  "image": "media/photos/ph4.jpg"
+ },
+ {
+  "id": "ph9",
+  "client": "أكاديمية الماهر الرياضية",
+  "type": "photo",
+  "image": "media/photos/ph9.jpg"
+ }
+];
+
+/* الخدمات */
+const SERVICES = [
+  ["إعلانات قصيرة", "من الفكرة إلى مقطع جاهز للنشر."],
+  ["موشن وأنيميشن", "قصص ونصوص متحركة بدون تصوير."],
+  ["سلاسل وتحديات", "قالب ثابت بهوية جهتك."],
+  ["تغطية وملخصات", "أهم لحظات الحدث في دقيقة."],
+  ["تصوير فوتوغرافي", "خبرة في تصوير الصور الفوتوغرافية."],
+];
