@@ -21,8 +21,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .hero{min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(90% 70% at 12% 100%,#5a1a0e 0,#2a1210 38%,transparent 75%),var(--bg)}
 nav{display:flex;flex-wrap:wrap;gap:4px clamp(18px,3vw,36px);padding:18px var(--gut);font-weight:600}
 nav a{text-decoration:none;padding:8px 0}nav a:hover{color:var(--red)}
-.intro{margin-block:auto;padding:32px var(--gut) 72px}
-h1{font-size:clamp(56px,13vw,210px);font-weight:900;line-height:1.45}
+.intro{margin-block:auto;padding:32px var(--gut) 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30vw);gap:5vw;align-items:center}
+.me{order:1;display:block;width:100%;height:auto;max-height:74svh;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+h1{font-size:clamp(56px,9.4vw,160px);font-weight:900;line-height:1.45}
 .kicker{font:700 clamp(20px,2.2vw,30px)/1.4 Alexandria,Tahoma,sans-serif;color:var(--red)}
 .role{font:700 clamp(21px,2.8vw,40px)/1.4 Alexandria,Tahoma,sans-serif;margin-top:10px}
 .lead{max-width:34em;margin:14px 0 30px;font-size:18px;color:var(--soft)}
@@ -79,6 +80,8 @@ dialog [hidden]{display:none}
 
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){
+  .intro{display:block;padding-top:20px}
+  .me{width:min(56vw,260px);margin-bottom:22px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
   .card b{font-size:16px}
   nav{flex-wrap:nowrap;justify-content:space-between;gap:8px;font-size:clamp(13px,3.9vw,16px);white-space:nowrap}
