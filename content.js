@@ -188,6 +188,46 @@ const WORKS = [
   "id": "letters",
   "client": "أكاديمية الماهر الرياضية",
   "type": "challenge"
+ },
+ {
+  "id": "aloula12",
+  "client": "أكاديمية الأولى الرياضية",
+  "type": "ad"
+ },
+ {
+  "id": "aloula45",
+  "client": "أكاديمية الأولى الرياضية",
+  "type": "challenge"
+ },
+ {
+  "id": "aloula20",
+  "client": "أكاديمية الأولى الرياضية",
+  "type": "event"
+ },
+ {
+  "id": "aloula42",
+  "client": "أكاديمية الأولى الرياضية",
+  "type": "challenge"
+ },
+ {
+  "id": "aloula52",
+  "client": "أكاديمية الأولى الرياضية",
+  "type": "challenge"
+ },
+ {
+  "id": "aloula55",
+  "client": "أكاديمية الأولى الرياضية",
+  "type": "challenge"
+ },
+ {
+  "id": "aloula54",
+  "client": "أكاديمية الأولى الرياضية",
+  "type": "challenge"
+ },
+ {
+  "id": "aloula51",
+  "client": "أكاديمية الأولى الرياضية",
+  "type": "challenge"
  }
 ];
 
