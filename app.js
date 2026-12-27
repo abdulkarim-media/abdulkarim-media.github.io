@@ -13,6 +13,23 @@ const wa = SITE.whatsapp || SITE.phone;
 const chat = t => `https://wa.me/${intl(wa)}?text=${encodeURIComponent(t)}`;
 const HELLO = `مرحبًا ${SITE.name}، شفت أعمالك وأبغى أستفسر`;
 
+/* عدّاد الزوار: الزيارات، وأي عمل ينفتح، وضغطات واتساب والاتصال. بدون كوكيز.
+   لاستثناء جهازك: افتح الموقع مرة وفي آخر الرابط #toggle-goatcounter */
+const hits = [];
+const track = (path, title) => {
+  if (!SITE.goatcounter) return;
+  const h = { path, title, event: true };
+  window.goatcounter?.count ? goatcounter.count(h) : hits.push(h);
+};
+if (SITE.goatcounter) {
+  const s = Object.assign(document.createElement("script"), { async: true, src: "https://gc.zgo.at/count.js" });
+  s.dataset.goatcounter = `https://${SITE.goatcounter}.goatcounter.com/count`;
+  s.onload = () => hits.splice(0).forEach(h => goatcounter.count(h));
+  document.head.append(s);
+}
+const TAPS = { hwa: "واتساب: زر البداية", float: "واتساب: الزر العائم", send: "واتساب: نموذج التواصل", like: "واتساب: أبغى مثل هذا", phone: "اتصال" };
+document.addEventListener("click", e => { const a = e.target.closest("a[id]"); if (a && TAPS[a.id]) track(`tap-${a.id}`, TAPS[a.id]); });
+
 /* الواجهة */
 $("name").textContent = $("brand").textContent = $("foot").textContent = SITE.name;
 $("role").textContent = SITE.title;
@@ -230,6 +247,7 @@ function show(w, list) {
   if (!box.open) { box.showModal(); box.focus(); }
   box.scrollTop = 0;
   if (!w.image) full.play().catch(() => {});
+  track(`work-${w.id}`, `عمل: ${w.client} (${TYPES[w.type]})`);
 }
 function open(w, list = WORKS) {
   if (box.open) history.replaceState(history.state, "", `#work-${w.id}`);

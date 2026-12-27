@@ -15,6 +15,9 @@ const SITE = {
   tiktok: "",
   snapchat: "",
   x: "",
+
+  // عدّاد الزوار: اسم حسابك (code) في goatcounter.com. لو فاضي ما يشتغل العدّاد
+  goatcounter: "abdulkarim-media",
 };
 
 /* شركاء النجاح. logo: اسم الملف داخل media/partners، ولو فاضي يظهر الاسم مكتوب */
