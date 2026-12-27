@@ -19,7 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="media/icon.svg?v=e7078dc9">
 <link rel="apple-touch-icon" href="media/touch.png?v=467a0d1e">
 <link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ed0320a9">
+<link rel="stylesheet" href="style.css?v=6cf50355">
 </head>
 <body>
 <a class="skip" href="#works">تخطَّ إلى الأعمال</a>
@@ -43,7 +43,7 @@
   <section class="hero" id="top">
     <div class="intro">
       <p class="kicker">نبذة عني</p>
-      <h1><span id="name"></span><span class="role" id="role"></span></h1>
+      <h1><span id="name"></span> <span class="role" id="role"></span></h1>
       <p class="lead" id="lead"></p>
       <div class="cta"><a class="btn" id="hwa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>راسلني على واتساب</a><a class="btn line" href="#works">شوف أعمالي</a></div>
     </div>
@@ -89,16 +89,18 @@
 <footer><span class="brand"><svg aria-hidden="true"><use href="#i-logo"/></svg><span id="foot"></span></span><a href="#top">رجوع للأعلى</a></footer>
 <a class="float" id="float" target="_blank" rel="noopener" aria-label="راسلني على واتساب"><svg><use href="#i-wa"/></svg><span>واتساب</span></a>
 
-<dialog id="box" aria-labelledby="bt">
+<dialog id="box" aria-labelledby="bt" tabindex="-1">
   <video id="full" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video><img id="still" alt="" hidden>
   <div class="info">
     <button class="x" id="close" aria-label="إغلاق">✕</button>
     <h3 id="bt"></h3>
-    <div class="cta"><button class="btn" id="next">العمل التالي</button><button class="btn line" id="copy">انسخ الرابط</button></div>
+    <p class="note" id="note" role="status"></p>
+    <a class="btn" id="like" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>أبغى مثل هذا</a>
+    <div class="step"><button id="prev">السابق</button><button id="next">التالي</button><button id="copy">نسخ الرابط</button></div>
   </div>
 </dialog>
 
-<script src="content.js?v=0ef05e66"></script>
-<script src="app.js?v=df22474b"></script>
+<script src="content.js?v=cda52d1b"></script>
+<script src="app.js?v=56505c19"></script>
 </body>
 </html>

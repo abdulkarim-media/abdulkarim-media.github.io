@@ -19,16 +19,16 @@ const SITE = {
 
 /* شركاء النجاح. logo: اسم الملف داخل media/partners، ولو فاضي يظهر الاسم مكتوب */
 const PARTNERS = [
-  { name: "أكاديمية خطوات كرة القدم", logo: "steps.png" },
-  { name: "أكاديمية الأولى الرياضية", logo: "aloula.png" },
-  { name: "أكاديمية الوصل الرياضية", logo: "wasl.png" },
-  { name: "أكاديمية الماهر الرياضية", logo: "maher.png" },
-  { name: "نادي الفيحاء", logo: "fayha.png" },
-  { name: "شركة سبيشل آي", logo: "specialeye.png" },
-  { name: "مؤسسة الحقيبة الشتوية", logo: "bag.png" },
-  { name: "مدارس الشرق الأوسط", logo: "meis.png", note: "متعاون" },
-  { name: "RULE Coffee", logo: "rule.png" },
-  { name: "مطعم كاري هاوس", logo: "curryhouse.png" },
+  { name: "أكاديمية خطوات كرة القدم", logo: "steps.webp" },
+  { name: "أكاديمية الأولى الرياضية", logo: "aloula.webp" },
+  { name: "أكاديمية الوصل الرياضية", logo: "wasl.webp" },
+  { name: "أكاديمية الماهر الرياضية", logo: "maher.webp" },
+  { name: "نادي الفيحاء", logo: "fayha.webp" },
+  { name: "شركة سبيشل آي", logo: "specialeye.webp" },
+  { name: "مؤسسة الحقيبة الشتوية", logo: "bag.webp" },
+  { name: "مدارس الشرق الأوسط", logo: "meis.webp", note: "متعاون" },
+  { name: "RULE Coffee", logo: "rule.webp" },
+  { name: "مطعم كاري هاوس", logo: "curryhouse.webp" },
 ];
 
 /* أقسام خانة "أعمالي" */
@@ -237,7 +237,8 @@ const SERVICES = [
   ["موشن وأنيميشن", "قصص ونصوص متحركة بدون تصوير.", "motion"],
   ["سلاسل وتحديات", "قالب ثابت بهوية جهتك.", "challenge"],
   ["تغطية وملخصات", "أهم لحظات الحدث في دقيقة.", "event"],
-  ["تصوير فوتوغرافي", "خبرة في تصوير الصور الفوتوغرافية.", "photo"],
+  ["تصوير فوتوغرافي", "لقطات للمباريات واللاعبين والفعاليات.", "photo"],
+  ["تصميم بوستات", "بوستات وهايلايت بهوية جهتك.", "post"],
 ];
 
 /* أسئلة خانة التواصل: السؤال، عنوانه في الرسالة، الاختيارات */

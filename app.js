@@ -1,7 +1,8 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const poster = w => w.image || `media/poster/${w.id}.jpg`;
+const poster = w => `media/poster/${w.id}.jpg`;
+const thumb = w => `media/thumb/${w.id}.webp`;   // تتجهز من optimize.py
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const count = n => n === 1 ? "عمل واحد" : n === 2 ? "عملين" : n <= 10 ? `${n} أعمال` : `${n} عمل`;
@@ -39,7 +40,7 @@ spy();
 
 /* بطاقة العمل: اسم الجهة فقط */
 const card = (w, name = true) =>
-  `<button class="card${w.round ? " round" : ""}${w.image ? "" : " vid"}" data-id="${esc(w.id)}" data-t="${w.type}" aria-label="${esc(w.client)}، ${esc(TYPES[w.type])}"><img loading="lazy" src="${esc(poster(w))}" alt="">${w.image ? "" : `<i class="play">${icon("play")}</i>`}${name ? `<b>${esc(w.client)}</b>` : ""}</button>`;
+  `<button class="card${w.round ? " round" : ""}${w.image ? "" : " vid"}" data-id="${esc(w.id)}" data-t="${w.type}" aria-label="${esc(w.client)}، ${esc(TYPES[w.type])}"><img loading="lazy" src="${esc(thumb(w))}" alt="">${w.image ? "" : `<i class="play">${icon("play")}</i>`}${name ? `<b>${esc(w.client)}</b>` : ""}</button>`;
 /* معاينة الفيديو عند مرور الماوس */
 if (!calm && matchMedia("(hover:hover)").matches) for (const root of [$("pj"), $("wall")]) {
   root.addEventListener("mouseover", e => {
@@ -120,7 +121,7 @@ filter("all");
 
 /* شركاء النجاح */
 $("logos").innerHTML = PARTNERS.map(p =>
-  `<li><div class="mark">${p.logo ? `<img src="media/partners/${esc(p.logo)}" alt="">` : `<b>${esc(p.name)}</b>`}</div>${p.logo ? `<span>${esc(p.name)}</span>` : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</li>`).join("");
+  `<li><div class="mark">${p.logo ? `<img loading="lazy" src="media/partners/${esc(p.logo)}" alt="">` : `<b>${esc(p.name)}</b>`}</div>${p.logo ? `<span>${esc(p.name)}</span>` : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</li>`).join("");
 
 /* تموّج الشعارات: موجة لحظة ظهور الشعار، ثم يثبت تمامًا.
    كل شعار يُرسم شرائح عمودية تتحرك مثل العلم */
@@ -140,7 +141,7 @@ if (!calm) {
       if (!cv.isConnected) { img.after(cv); img.parentNode.classList.add("wave"); }
       draw(f, performance.now() / 1000);
     };
-    img.addEventListener("load", fit);
+    img.addEventListener("load", () => { fit(); if (f.on) { f.began = performance.now() / 1000; run(); } });
     const sizes = new ResizeObserver(fit); sizes.observe(img); sizes.observe(img.parentNode);
     return f;
   });
@@ -211,33 +212,67 @@ compose();
 for (const ev of ["contextmenu", "dragstart"])
   document.addEventListener(ev, e => { if (e.target.closest(".card, .mark, dialog")) e.preventDefault(); });
 
-/* نافذة العرض، ولكل عمل رابط خاص */
+/* نافذة العرض، ولكل عمل رابط خاص، وزر الرجوع يقفلها */
 const box = $("box"), full = $("full"), still = $("still");
+const clean = () => location.pathname + location.search;
+const linked = () => WORKS.find(w => location.hash === `#work-${w.id}`);
 let now, queue = WORKS;
-function open(w, list = WORKS) {
+function show(w, list) {
   now = w; queue = list;
   full.pause(); full.hidden = !!w.image; still.hidden = !w.image;
+  $("note").textContent = "";
   if (w.image) { full.removeAttribute("src"); still.src = w.image; still.alt = `صورة، ${w.client}`; }
   else { full.poster = poster(w); full.src = `media/full/${w.id}.mp4`; }
   $("bt").textContent = w.client;
-  $("copy").textContent = "انسخ الرابط";
-  $("next").hidden = list.length < 2;
-  history.replaceState(null, "", `#work-${w.id}`);
-  if (!box.open) box.showModal();
+  $("copy").textContent = "نسخ الرابط";
+  $("next").hidden = $("prev").hidden = list.length < 2;
+  $("like").href = chat(`مرحبًا ${SITE.name}، شفت هذا العمل وأبغى مثله:\n${location.origin + location.pathname}#work-${w.id}`);
+  if (!box.open) { box.showModal(); box.focus(); }
+  box.scrollTop = 0;
   if (!w.image) full.play().catch(() => {});
 }
-$("next").onclick = () => open(queue[(queue.indexOf(now) + 1) % queue.length], queue);
+function open(w, list = WORKS) {
+  if (box.open) history.replaceState(history.state, "", `#work-${w.id}`);
+  else history.pushState({ work: true }, "", `#work-${w.id}`);
+  show(w, list);
+}
+const step = d => { if (queue.length > 1) open(queue[(queue.indexOf(now) + d + queue.length) % queue.length], queue); };
+$("next").onclick = () => step(1);
+$("prev").onclick = () => step(-1);
 $("close").onclick = () => box.close();
 box.onclick = e => { if (e.target === box) box.close(); };
 box.addEventListener("close", () => {
   if (box.open) return;
   full.pause(); full.removeAttribute("src"); full.load();
-  history.replaceState(null, "", location.pathname + location.search);
+  if (!location.hash.startsWith("#work-")) return;          // انقفلت بزر الرجوع
+  if (history.state?.work) history.back();
+  else history.replaceState(null, "", clean());             // دخل من رابط مباشر، يبقى في الموقع
 });
+addEventListener("popstate", () => {
+  const w = linked();
+  if (w) { if (!box.open || w !== now) show(w, queue.includes(w) ? queue : WORKS); }
+  else if (box.open) box.close();
+});
+/* الأسهم للتنقل، والمسافة للتشغيل. لو التركيز على الفيديو نفسه تبقى أزراره كما هي */
+box.addEventListener("keydown", e => {
+  if (e.target === full) return;
+  if (e.key === "ArrowLeft") step(1);
+  else if (e.key === "ArrowRight") step(-1);
+  else if (e.key === " " && e.target === box && !now.image) { e.preventDefault(); full.paused ? full.play().catch(() => {}) : full.pause(); }
+});
+/* السحب على الصور فقط، حتى ما يتعارض مع شريط الفيديو */
+let from;
+still.addEventListener("touchstart", e => { from = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+still.addEventListener("touchend", e => {
+  if (!from) return;
+  const t = e.changedTouches[0], x = t.clientX - from.clientX, y = t.clientY - from.clientY;
+  from = null;
+  if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.5) step(x > 0 ? 1 : -1);
+}, { passive: true });
+full.onerror = () => { if (full.hasAttribute("src")) $("note").textContent = "تعذّر تشغيل المقطع. تأكد من الاتصال وجرّب مرة ثانية."; };
 $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(location.href); $("copy").textContent = "تم النسخ"; }
-  catch { $("copy").textContent = "انسخه من شريط العنوان"; }
+  catch { $("note").textContent = "ما قدرت أنسخه، انسخه من شريط العنوان."; }
 };
-const linked = WORKS.find(w => location.hash === `#work-${w.id}`);
-if (linked) open(linked);
+if (linked()) show(linked(), WORKS);
 }
